@@ -75,11 +75,13 @@ class AIAnalysisEngine:
         wb_spread = float(means.max() - means.min())
         warm_cast = float(means[0] - means[2])
 
-        sharpness_value = float(cv2.Laplacian(gray, cv2.CV_64F).var())
+        
         smooth = cv2.GaussianBlur(gray, (3, 3), 0)
         noise_value = float(
-            np.mean(np.abs(gray.astype(np.float32) - smooth.astype(np.float32)))
-        )
+          smooth = cv2.GaussianBlur(gray, (3, 3), 0)
+noise_value = float(
+    np.mean(np.abs(gray.astype(np.float32) - smooth.astype(np.float32)))
+)
 
         faces = self.face_detector(image) if self.face_detector else []
         brightness = [float(face.get("brightness", 0.0)) for face in faces]
